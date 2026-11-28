@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rock Paper Scissors | Battle Arena</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="game-container">
+
+        <header class="header">
+            <div class="logo">🎮 BATTLE ARENA</div>
+            <span class="game-label">● LIVE GAME</span>
+        </header>
+
+        <section class="hero">
+            <p class="tagline">THE ULTIMATE CHALLENGE</p>
+            <h1>Rock Paper <span>Scissors</span></h1>
+            <p class="subtitle">
+                Make your move. Beat the computer. Become the champion!
+            </p>
+        </section>
+
+        <!-- Score Board -->
+        <section class="score-board">
+
+            <div class="score-card player-card">
+                <div class="avatar">👤</div>
+                <p>YOU</p>
+                <h2 id="userScore">0</h2>
+                <span>PLAYER</span>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="score-card computer-card">
+                <div class="avatar">🤖</div>
+                <p>COMPUTER</p>
+                <h2 id="computerScore">0</h2>
+                <span>BOT PLAYER</span>
+            </div>
+
+        </section>
+
+        <!-- Game Area -->
+        <section class="game-area">
+
+            <h2>MAKE YOUR MOVE</h2>
+            <p class="instruction">Choose one of the three options below</p>
+
+            <div class="choices">
+
+                <button class="choice-btn" data-choice="rock">
+                    <span class="emoji">✊</span>
+                    <span class="choice-name">ROCK</span>
+                </button>
+
+                <button class="choice-btn" data-choice="paper">
+                    <span class="emoji">✋</span>
+                    <span class="choice-name">PAPER</span>
+                </button>
+
+                <button class="choice-btn" data-choice="scissors">
+                    <span class="emoji">✌️</span>
+                    <span class="choice-name">SCISSORS</span>
+                </button>
+
+            </div>
+
+            <!-- Result -->
+            <div class="result-panel" aria-live="polite">
+
+                <div class="battle-result">
+                    <div class="battle-side">
+                        <span class="battle-emoji" id="userEmoji">❔</span>
+                        <p>You</p>
+                    </div>
+
+                    <div class="result-message">
+                        <h2 id="result">READY?</h2>
+                        <p id="resultDescription">
+                            Choose your move to start!
+                        </p>
+                    </div>
+
+                    <div class="battle-side">
+                        <span class="battle-emoji" id="computerEmoji">❔</span>
+                        <p>Computer</p>
+                    </div>
+                </div>
+
+                <p id="choiceDetails">Your choice: - | Computer: -</p>
+
+            </div>
+
+            <button id="resetButton" class="reset-btn">
+                ↻ &nbsp; RESET GAME
+            </button>
+
+        </section>
+
+        <footer>
+            <p>Made with ❤️ | Rock Paper Scissors Game</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

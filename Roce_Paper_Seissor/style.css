@@ -1,0 +1,394 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b0b1c;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Effects */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.35;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #873cff;
+    top: -100px;
+    left: -100px;
+}
+
+.glow-two {
+    background: #00c8ff;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Main Container */
+
+.game-container {
+    width: 100%;
+    max-width: 850px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
+    padding: 30px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #d7c1ff;
+}
+
+.game-label {
+    font-size: 11px;
+    color: #64ffad;
+    background: rgba(100, 255, 173, 0.1);
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tagline {
+    color: #ae8aff;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 5vw, 42px);
+    line-height: 1.4;
+}
+
+.hero h1 span {
+    color: #a77aff;
+}
+
+.subtitle {
+    color: #aaa9c1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Score Board */
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.score-card {
+    width: 190px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-card {
+    border-bottom: 3px solid #a77aff;
+}
+
+.computer-card {
+    border-bottom: 3px solid #00c8ff;
+}
+
+.avatar {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.score-card p {
+    font-size: 12px;
+    color: #bdbbd0;
+    letter-spacing: 2px;
+}
+
+.score-card h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 38px;
+    margin: 8px 0;
+}
+
+.score-card span {
+    font-size: 10px;
+    color: #85849e;
+    letter-spacing: 2px;
+}
+
+.vs {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffcf70;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+/* Game Area */
+
+.game-area {
+    background: rgba(0, 0, 0, 0.18);
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.game-area > h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+}
+
+.instruction {
+    color: #aaa9c1;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Choice Buttons */
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.choice-btn {
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.3s ease;
+}
+
+.choice-btn:hover {
+    transform: translateY(-10px);
+    background: rgba(151, 105, 255, 0.2);
+    border-color: #a77aff;
+    box-shadow: 0 10px 30px rgba(151, 105, 255, 0.2);
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+}
+
+.emoji {
+    font-size: 43px;
+}
+
+.choice-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Result Panel */
+
+.result-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.battle-result {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+}
+
+.battle-side {
+    min-width: 75px;
+}
+
+.battle-emoji {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.battle-side p {
+    color: #aaa9c1;
+    font-size: 12px;
+}
+
+.result-message {
+    flex: 1;
+}
+
+.result-message h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    color: #ffcf70;
+}
+
+.result-message p {
+    font-size: 11px;
+    color: #aaa9c1;
+    margin-top: 8px;
+}
+
+#choiceDetails {
+    color: #aaa9c1;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* Result Colors */
+
+.result-win {
+    color: #64ffad !important;
+}
+
+.result-lose {
+    color: #ff7373 !important;
+}
+
+.result-draw {
+    color: #ffcf70 !important;
+}
+
+/* Reset Button */
+
+.reset-btn {
+    margin-top: 25px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #9565ff, #633bda);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 25px rgba(149, 101, 255, 0.4);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #77768f;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .game-container {
+        padding: 20px 14px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
+    .logo {
+        font-size: 11px;
+    }
+
+    .score-board {
+        gap: 10px;
+    }
+
+    .score-card {
+        width: 42%;
+        padding: 15px 8px;
+    }
+
+    .score-card h2 {
+        font-size: 30px;
+    }
+
+    .choices {
+        gap: 10px;
+    }
+
+    .choice-btn {
+        width: 31%;
+        height: 115px;
+        border-radius: 15px;
+    }
+
+    .emoji {
+        font-size: 32px;
+    }
+
+    .choice-name {
+        font-size: 9px;
+    }
+
+    .game-area {
+        padding: 25px 10px;
+    }
+
+    .result-message h2 {
+        font-size: 15px;
+    }
+
+    .battle-emoji {
+        font-size: 30px;
+    }
+}
